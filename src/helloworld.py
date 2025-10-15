@@ -1,3 +1,4 @@
+#training program
 import random
 
 # region part 1
