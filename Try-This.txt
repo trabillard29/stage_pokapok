@@ -1,0 +1,21 @@
+# Hello Thomas ! You can copy paste these lines one by one in this folder and create a new python project.
+
+uv venv --python 3.11
+
+source .venv/bin/activate
+
+uv init --name polarducks --python 3.11.10 --package
+
+uv add pandas requests polars psycopg2-binary duckdb magic_duckdb geopolars matplotlib numpy seaborn ruff
+
+uv add --dev ipykernel
+
+uv add --dev uv
+
+uv run ipython kernel install --user --env VIRTUAL_ENV $(pwd)/.venv --name=polarducks-project
+
+uv run --with jupyter jupyter lab
+
+uv pip install -r pyproject.toml
+
+uv lock
